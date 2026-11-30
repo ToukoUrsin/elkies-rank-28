@@ -1,0 +1,179 @@
+elkies-rank-28: the Elkies curve has rank exactly 28, in Lean 4, conditional on GRH
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE), except that no licence is
+claimed for the relation data described in section 4.
+
+This product includes material from the four sources below.
+
+
+1. MichaelStollBayreuth/EllipticCurves
+
+The directory EllipticCurves/ contains 35 of the 42 files under EllipticCurves/ of
+MichaelStollBayreuth/EllipticCurves (https://github.com/MichaelStollBayreuth/EllipticCurves), commit
+2164fb57f067b75cd515029cddb2be50fd059983 (19 November 2026), licensed under the Apache License, Version 2.0.
+They are the files this product imports and they are included unchanged, byte for byte. The other seven
+files and the root file EllipticCurves.lean are not included. Copyright lines, as in the file headers:
+
+  Copyright (c) 2026 Michael Stoll. All rights reserved.
+  Copyright (c) 2026 Andrew Yang. All rights reserved.      (EllipticCurves/Mathlib/Henselian.lean)
+
+Twelve of the 35 files have no header upstream and are included as they are. According to their headers,
+the files under EllipticCurves/Mathlib/Chabauty/ come from the upstream author's Chabauty project, and
+EllipticCurves/Mathlib/Henselian.lean comes from the FLT project
+(https://github.com/ImperialCollegeLondon/FLT). The upstream repository has no NOTICE file.
+
+Adapted material from the same repository and commit, each file saying so in its header:
+
+  Elkies28/Local/SimpleRoot.lean   about 70 lines: copies, renamed and lightly adapted, of private lemmas
+                                   of EllipticCurves/SelmerGroup.lean and EllipticCurves/WeakMordellWeil.lean
+  Elkies28/Field.lean              one proof (exists_eq_discr_mul_sq_of_isIntegral) follows the proof of
+                                   NumberField.exists_eq_discr_mul_sq
+  Elkies28/Units.lean              lemmas following the pattern of EllipticCurves/RankExample.lean
+  Elkies28/Upper.lean              final assembly imitating EllipticCurves/RankExample.lean
+
+The changes were made in November 2026.
+
+
+2. google-deepmind/formal-conjectures
+
+The definition of the curve (Elkies28.elkies28 in Elkies28/Defs.lean) and the statement of the main theorem
+(Elkies28.rank_elkies28 in Elkies28/Main.lean) are copied from
+FormalConjectures/Wikipedia/EllipticCurveRank.lean of google-deepmind/formal-conjectures
+(https://github.com/google-deepmind/formal-conjectures), commit d0fda0934a9d758a213534fe0c14936c4386f777,
+licensed under the Apache License, Version 2.0:
+
+  Copyright 2025 The Formal Conjectures Authors.
+
+Changes, made in November 2026: the namespace, the docstrings, and `finrank` written as `Module.finrank`.
+The proof is not from that repository, where the statement has none. That repository has no NOTICE file.
+
+
+3. bach-classgroup, with material from AxiomMath/erh-totally-real
+
+The directory BachClassGroup/ contains 27 of the 85 Lean files of the bach-classgroup library (Bach's
+class-group bound for totally real number fields, in Lean 4), licensed under the Apache License,
+Version 2.0. They are the files this product imports and they are included unchanged.
+
+  Copyright 2026 Touko Ursin
+
+The NOTICE file of bach-classgroup is reproduced in full between the two lines of equals signs. It lists ten
+files with material copied from AxiomMath/erh-totally-real (https://github.com/AxiomMath/erh-totally-real,
+commit c578e9b1b80b7d649bde82eb8f0ff02d176ae301, Apache License, Version 2.0). Of those ten, only
+BachClassGroup/Upstream.lean is included in this product; it carries the "MODIFIED COPY" header described
+there. The NOTICE of AxiomMath/erh-totally-real is contained in it, between the two lines of dashes.
+
+============================================================================================================
+bach-classgroup: Bach's class-group bound for totally real number fields, in Lean 4
+Copyright 2026 Touko Ursin
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes modified copies of parts of AxiomMath/erh-totally-real
+(https://github.com/AxiomMath/erh-totally-real), commit c578e9b1b80b7d649bde82eb8f0ff02d176ae301, which is
+licensed under the Apache License, Version 2.0. The files below contain the copied material. Each of them
+says so in its header ("MODIFIED COPY"), with the upstream source file and the changes made. The changes
+were made on 29-30 November 2026. The upstream source files carry no copyright header of their own.
+
+  BachClassGroup/Upstream.lean              definitions and theorem statements (four statements restated as
+                                            axioms, one lemma with its proof) from main.lean,
+                                            lean/Lib/Analytic/HeckeHalfPlane.lean,
+                                            lean/Lib/Adelic/Adeles/Basic.lean,
+                                            lean/Lib/General/NumberTheory/TotallyRealBase.lean,
+                                            lean/New/Reduction/Zeros/PrimeError.lean,
+                                            lean/New/Reduction/Zeros/HeckeLogDeriv.lean,
+                                            lean/New/Reduction/Zeros/HeckeConvexity.lean and
+                                            lean/New/Reduction/UniformSign.lean
+  BachClassGroup/OddThetaC/Block.lean       most of the file, from
+  BachClassGroup/OddThetaC/Poisson.lean     lean/New/Reduction/Zeros/HeckeThetaFold.lean
+  BachClassGroup/OddThetaC/MellinA.lean
+  BachClassGroup/OddThetaC/MellinB.lean
+  BachClassGroup/OddThetaC/Inversion.lean
+  BachClassGroup/Ray/ThetaInvA.lean
+  BachClassGroup/Ray/ThetaInvA/Residue.lean
+  BachClassGroup/OddSigns.lean              most of the file, from
+                                            lean/New/Reduction/Zeros/HeckeThetaFold.lean and
+                                            lean/Lib/ClassField/Global/QuadraticHeckeFamily.lean
+  BachClassGroup/Ray/ThetaInvB/Assembly.lean  proof steps (about 40 lines), from
+                                            lean/New/Reduction/Zeros/HeckeThetaFold.lean
+
+The NOTICE file of AxiomMath/erh-totally-real at that commit is reproduced in full between the two lines of
+dashes. The file names in it (LICENSE, README.md, src/..., lakefile.toml, lake-manifest.json, ATTRIBUTION.md)
+are files of the upstream repositories, not of this one. Upstream's ATTRIBUTION.md lists, file by file, the
+declarations adapted from Mathlib; none of the declarations copied into this product is listed there.
+
+------------------------------------------------------------------------------------------------------------
+GRH: a Lean 4 proof of the Generalized Riemann Hypothesis for Dirichlet L-functions (readable edition)
+Copyright 2026 Anthropic, PBC
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product is a rewriting of Levent Alpöge's Lean proof (see README.md). src/Statements.lean and the names and
+types of the five theorems in src/Main.lean are taken from that proof unchanged; lakefile.toml is adapted from it.
+
+This product depends on, but does not include, Lean 4 (https://github.com/leanprover/lean4) and Mathlib
+(https://github.com/leanprover-community/mathlib4), both under the Apache License, Version 2.0, and Mathlib's
+dependencies. The build tool fetches Mathlib and its dependencies from their public repositories at the revisions
+pinned in lake-manifest.json: batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible
+under the Apache License, Version 2.0, and Cli (leanprover/lean4-cli) under the MIT License (Copyright (c) 2021
+mhuisi).
+
+Some declarations, or parts of their proofs, adapt definitions, statements and proofs from Mathlib, with changes
+(copyright the Mathlib authors, Apache License, Version 2.0).
+See ATTRIBUTION.md.
+------------------------------------------------------------------------------------------------------------
+
+This product depends on, but does not include:
+
+- Lean 4 (https://github.com/leanprover/lean4), Apache License, Version 2.0;
+- Mathlib (https://github.com/leanprover-community/mathlib4), Apache License, Version 2.0, and its
+  dependencies batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible (Apache
+  License, Version 2.0) and Cli (leanprover/lean4-cli, MIT License, Copyright (c) 2021 mhuisi);
+- AxiomMath/DedekindZetaZeroFree (https://github.com/AxiomMath/DedekindZetaZeroFree), Apache License,
+  Version 2.0, with the libraries it contains, and TauCeti (https://github.com/TauCetiProject/TauCeti),
+  Apache License, Version 2.0.
+
+The build tool fetches them from their public repositories at the revisions pinned in lake-manifest.json.
+No MIT-licensed code is included in this product.
+============================================================================================================
+
+
+4. Relation data of Klagsbrun, Sherman and Weigandt
+
+The class-group relations checked in this product come, except for 26 found by this product's authors,
+from the data that Zev Klagsbrun, Travis Sherman and James Weigandt published with their paper "The Elkies
+curve has rank 28 subject only to GRH" (Math. Comp. 88 (2019); arXiv:1606.07178) at
+https://github.com/zevklagsbrun/ElkiesCurve (files Rels28.mag and ExtraRels28.mag, commit
+1139b569c35e72e37b0e8d6707bd0f829f9aeb7b). That repository states no licence. This product does not
+contain their files. It contains integers computed from their pairs (a, b):
+
+  Elkies28/Rel/Data/DP00.lean ... DP25.lean, DB00.lean ... DB04.lean
+        53,143 of the 62,295 packed rows encode one of their relations a + b·α each: the two integers
+        b·(c2 + 1) - 3·c3·a and b (c3, c2 the leading coefficients of their cubic), the factorisation of the
+        norm and the valuations at the primes up to 19. The factorisations and valuations were recomputed
+        by this product's authors; their file has only the pairs.
+  Elkies28/Rel/F2D/*.lean (185 files)
+        the linear-algebra certificate over the field with two elements, computed by this product's
+        authors from those rows
+  Elkies28/Rel/Link/*.lean (42 files), Elkies28/Rel/Data/All.lean, Mem.lean, Exc.lean,
+  Elkies28/Rel/F2Store.lean, Elkies28/Rel/F2Link.lean
+        generated indices and membership proofs that tie the certificate to the rows
+
+No licence is claimed here for the pairs (a, b) themselves. The Apache License of this product covers the
+encoding, the Lean code and the proofs in those files.
+
+
+5. Dependencies that are not included
+
+This product depends on, but does not include:
+
+- Lean 4 (https://github.com/leanprover/lean4), Apache License, Version 2.0;
+- Mathlib (https://github.com/leanprover-community/mathlib4), Apache License, Version 2.0, and its
+  dependencies batteries, aesop, Qq, ProofWidgets4, import-graph, LeanSearchClient and plausible (Apache
+  License, Version 2.0) and Cli (leanprover/lean4-cli, MIT License, Copyright (c) 2021 mhuisi);
+- AxiomMath/DedekindZetaZeroFree (https://github.com/AxiomMath/DedekindZetaZeroFree), Apache License,
+  Version 2.0, with the libraries it contains, and TauCeti (https://github.com/TauCetiProject/TauCeti),
+  Apache License, Version 2.0.
+
+The build tool fetches them from their public repositories at the revisions pinned in lake-manifest.json.
+No MIT-licensed code is included in this product.

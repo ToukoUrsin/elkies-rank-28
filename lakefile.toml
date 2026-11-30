@@ -1,0 +1,34 @@
+name = "elkies_rank_28"
+defaultTargets = ["Elkies28"]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+# Pinned to the revisions of AxiomMath/erh-totally-real (its lake-manifest.json at commit c578e9b):
+# Lean 4.36.0, Mathlib fc4f59e.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[require]]
+name = "dedekind_zeta"
+git = "https://github.com/AxiomMath/DedekindZetaZeroFree"
+rev = "15f9d0d31f2336fbc38f8c111e8d3b46e337bfe4"
+
+# Included, unmodified: the 35 files of MichaelStollBayreuth/EllipticCurves at commit 2164fb5
+# (Apache-2.0) that this project imports. See NOTICE.
+[[lean_lib]]
+name = "EllipticCurves"
+globs = ["EllipticCurves.+"]
+
+# Included: the 27 files of the bach-classgroup library (Apache-2.0) that this project imports
+# (the class-group generator bound for totally real fields). See NOTICE.
+[[lean_lib]]
+name = "BachClassGroup"
+globs = ["BachClassGroup.+"]
+
+[[lean_lib]]
+name = "Elkies28"
